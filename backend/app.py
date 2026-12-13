@@ -31,9 +31,24 @@ app = Flask(__name__)
 app.config.from_object(Config)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
+allowed_origins = os.getenv(
+    "FRONTEND_ORIGINS",
+    "http://localhost:5173"
+).split(",")
+
+allowed_origins = [
+    origin.strip()
+    for origin in allowed_origins
+    if origin.strip()
+]
+
 CORS(
     app,
-    resources={r"/api/*": {"origins": "http://localhost:5173"}}
+    resources={
+        r"/api/*": {
+            "origins": allowed_origins
+        }
+    }
 )
 os.makedirs(
     os.path.join(app.root_path, "instance"),
@@ -1097,4 +1112,8 @@ with app.app_context():
 
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(
+        host="127.0.0.1",
+        port=5000,
+        debug=True
+    )
