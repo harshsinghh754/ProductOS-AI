@@ -184,6 +184,7 @@ function barClass(name) {
   }[name] || 'category-bar'
 }
 
+
 async function fetchInsights() {
   loading.value = true
   error.value = ''
@@ -202,64 +203,65 @@ async function fetchInsights() {
     )
 
     insights.value = response.data.insights
-  
-} catch (err) {
-  // Show sample data when the public demo cannot connect to Flask
-  insights.value = {
-    total_feedback: 6,
 
-    sentiment: {
-      Negative: { count: 3, percentage: 50 },
-      Positive: { count: 2, percentage: 33.33 },
-      Neutral: { count: 1, percentage: 16.67 }
-    },
+  } catch (err) {
+    // Demo data for the public website
+    insights.value = {
+      total_feedback: 6,
 
-    categories: {
-      Content: { count: 3, percentage: 50 },
-      "User Experience": { count: 1, percentage: 16.67 },
-      Performance: { count: 1, percentage: 16.67 },
-      Other: { count: 1, percentage: 16.67 }
-    },
+      sentiment: {
+        Negative: { count: 3, percentage: 50 },
+        Positive: { count: 2, percentage: 33.33 },
+        Neutral: { count: 1, percentage: 16.67 }
+      },
 
-    product_problems: [
-      {
-        category: "User Experience",
-        problem: "Students face difficulties navigating course content.",
-        negative_feedback_count: 1
+      categories: {
+        Content: { count: 3, percentage: 50 },
+        "User Experience": { count: 1, percentage: 16.67 },
+        Performance: { count: 1, percentage: 16.67 },
+        Other: { count: 1, percentage: 16.67 }
       },
-      {
-        category: "Content",
-        problem: "Course material needs improvement and clearer explanations.",
-        negative_feedback_count: 1
-      },
-      {
-        category: "Performance",
-        problem: "Users report slow course loading.",
-        negative_feedback_count: 1
-      }
-    ],
 
-    recommendations: [
-      {
-        category: "User Experience",
-        suggestion: "Simplify navigation and improve the learning experience."
-      },
-      {
-        category: "Content",
-        suggestion: "Improve course explanations and learning materials."
-      },
-      {
-        category: "Performance",
-        suggestion: "Investigate loading delays and optimise performance."
-      }
-    ]
+      product_problems: [
+        {
+          category: "User Experience",
+          problem: "Students face difficulties navigating course content.",
+          negative_feedback_count: 1
+        },
+        {
+          category: "Content",
+          problem: "Course material needs clearer explanations.",
+          negative_feedback_count: 1
+        },
+        {
+          category: "Performance",
+          problem: "Users report slow course loading.",
+          negative_feedback_count: 1
+        }
+      ],
+
+      recommendations: [
+        {
+          category: "User Experience",
+          suggestion: "Simplify navigation and improve the learning experience."
+        },
+        {
+          category: "Content",
+          suggestion: "Improve course explanations and learning materials."
+        },
+        {
+          category: "Performance",
+          suggestion: "Investigate loading delays and optimise performance."
+        }
+      ]
+    }
+
+    error.value = ''
+
+  } finally {
+    loading.value = false
   }
-
-  error.value = ''
-} finally {
-  loading.value = false
 }
-
 onMounted(fetchInsights)
 
 </script>
