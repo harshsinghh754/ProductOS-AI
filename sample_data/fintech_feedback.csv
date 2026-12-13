@@ -1,0 +1,7 @@
+
+feedback,rating,source,created_at
+"Payment failed but money was deducted",1,App Store,2026-12-01
+"Transaction history loads very slowly",2,Survey,2026-12-02
+"Payment process is smooth and simple",5,Play Store,2026-12-03
+"Refund is taking too long",2,Support,2026-12-04
+"The app interface is very user friendly",5,App Store,2026-12-05
